@@ -182,7 +182,7 @@ def seed_spells():
     init_db()
 
     # Load spells from JSON file
-    spells_file = SKILL_BASE / "data" / "spells_core.json"
+    spells_file = SKILL_BASE / "assets" / "data" / "spells_core.json"
 
     if not spells_file.exists():
         print(f"✗ Error: {spells_file} not found", file=sys.stderr)

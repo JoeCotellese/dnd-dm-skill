@@ -1,5 +1,5 @@
 ---
-name: dnd-magic-system
+name: tutorial-4
 description: Manage D&D 5e combat encounters with turn-based mechanics, spellcasting, attack rolls, and HP tracking. This skill should be used when the user requests to start a combat encounter, fight a monster, cast spells, enter the training arena, or engage in battle with their D&D character. Supports both weapon attacks and spell casting with spell slot management.
 ---
 
@@ -20,24 +20,25 @@ Access six Python scripts in the `scripts/` directory:
 5. **spells.py** - Spell database management (NEW in Tutorial 4)
 6. **combat.py** - Combat mechanics, turn resolution, and spellcasting (extended)
 
+All scripts are located at: `~/.claude/skills/tutorial-4/scripts/`
+
 ## Spellcasting System
 
-Tutorial 4 adds a complete spellcasting system with spell slot management, multiple damage types, and two resolution mechanics:
+Tutorial 4 adds a complete spellcasting system with spell slot management and three resolution mechanics:
 
 ### Spell Types
 
-1. **Cantrips (Level 0)** - Cast unlimited times, no spell slots required
-   - Fire Bolt, Ray of Frost, Shocking Grasp, Sacred Flame, Eldritch Blast
+**Cantrips (Level 0)**: Cast unlimited times, no spell slots required
+- Fire Bolt, Ray of Frost, Shocking Grasp, Sacred Flame, Eldritch Blast
 
-2. **Leveled Spells (Level 1+)** - Consume spell slots when cast
-   - Magic Missile, Burning Hands, Thunderwave, Shield, Healing Word
+**Leveled Spells (Level 1+)**: Consume spell slots when cast
+- Magic Missile, Burning Hands, Thunderwave, Shield, Healing Word
 
 ### Spell Resolution Mechanics
 
 **Spell Attacks** (like Fire Bolt):
 - Caster rolls d20 + spell attack bonus vs target AC
 - On hit: Roll damage dice
-- Works like weapon attacks
 
 **Saving Throws** (like Burning Hands):
 - Target rolls d20 + save modifier vs caster's spell save DC
@@ -45,7 +46,7 @@ Tutorial 4 adds a complete spellcasting system with spell slot management, multi
 - On successful save: Take half damage (or no damage, depending on spell)
 
 **Auto-Hit** (like Magic Missile):
-- No attack roll or save
+- No attack roll or save required
 - Automatically deals damage
 
 ### Spell Slot Management
@@ -62,8 +63,11 @@ Each spellcasting class uses a different ability:
 - **Sorcerer/Warlock**: Charisma
 - **Cleric/Druid**: Wisdom
 
-**Spell attack bonus** = Proficiency + Spellcasting Ability Modifier
-**Spell save DC** = 8 + Proficiency + Spellcasting Ability Modifier
+**Formulas:**
+- Spell attack bonus = Proficiency + Spellcasting Ability Modifier
+- Spell save DC = 8 + Proficiency + Spellcasting Ability Modifier
+
+For complete spell mechanics documentation, see `references/spell-mechanics.md`
 
 ## Combat Workflow
 
@@ -74,64 +78,53 @@ Follow this workflow when conducting a training arena combat encounter:
 On first use, seed the bestiary and spell databases:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/bestiary.py seed
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py seed
+python3 ~/.claude/skills/tutorial-4/scripts/bestiary.py seed
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py seed
 ```
 
 This adds:
 - Monsters: Goblin, Skeleton (CR 1/4), Orc (CR 0.5), Zombie (CR 1/4), Rat (CR 0)
-- Spells: 5 cantrips + 5 level-1 spells from `data/spells_core.json`
+- Spells: 5 cantrips + 5 level-1 spells from `assets/data/spells_core.json`
 
 ### Step 2: Check Character Equipment
 
 Before combat, verify the character has equipment:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/equipment.py show CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/equipment.py show CHARACTER_NAME
 ```
 
 If no equipment found, equip starting gear based on their class:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/equipment.py equip CHARACTER_NAME CLASS_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/equipment.py equip CHARACTER_NAME CLASS_NAME
 ```
 
 Starting equipment by class:
-- **Fighter**: Chain mail (AC 16), longsword (1d8+STR), shield (+2 AC)
+- **Fighter**: Chain mail (AC 16), longsword (1d8+STR), shield (+2 AC) → Total AC 18
 - **Wizard**: No armor (AC 10+DEX), quarterstaff (1d6+STR)
 - **Rogue**: Leather armor (AC 11+DEX), shortsword (1d6+DEX)
-- **Cleric**: Chain mail (AC 16), mace (1d6+STR), shield (+2 AC)
+- **Cleric**: Chain mail (AC 16), mace (1d6+STR), shield (+2 AC) → Total AC 18
 
 ### Step 3: Start Combat
 
 Initialize the combat encounter:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/combat.py start CHARACTER_NAME MAX_CR
+python3 ~/.claude/skills/tutorial-4/scripts/combat.py start CHARACTER_NAME MAX_CR
 ```
 
 **MAX_CR calculation**: Use `character_level / 4` as a guideline. Level 1 character = CR 0.25.
 
 This command outputs JSON containing:
-- Character stats (HP, AC, weapon, DEX modifier)
+- Character stats (HP, AC, weapon, DEX modifier, spell slots if caster)
 - Selected monster stats (HP, AC, attack, abilities)
 - Initiative rolls for both combatants
 - Who goes first ("character" or "monster")
 
-Parse this JSON and display the combat start state to the user in narrative form:
-```
-You enter the training arena and face a Goblin!
+Parse this JSON and display the combat start state to the user in narrative form.
 
-Initiative:
-  - You rolled 14 (total: 16)
-  - Goblin rolled 11 (total: 13)
-
-You go first!
-
-Combat State:
-  - CHARACTER_NAME: 11/11 HP, AC 18
-  - Goblin: 7/7 HP, AC 15
-```
+For narrative guidance on setting the scene, see `references/narrative-guide.md`
 
 ### Step 4: Combat Loop
 
@@ -140,87 +133,52 @@ Execute turns in initiative order. Continue until an end condition is met.
 #### Character's Turn
 
 Ask the user what they want to do:
-- **Attack** with weapon: Proceed with weapon attack roll
-- **Cast Spell**: Cast a cantrip or leveled spell (if caster and has slots)
-- **Flee**: Attempt to escape (DEX check or auto-succeed, designer's choice)
-- **Surrender**: End combat as defeat
+- **Attack** with weapon
+- **Cast Spell** (cantrip or leveled spell if caster and has slots)
+- **Flee** (attempt to escape)
+- **Surrender** (end combat as defeat)
 
 **To execute a weapon attack:**
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/combat.py character-attack CHARACTER_NAME MONSTER_NAME MONSTER_AC MONSTER_HP
+python3 ~/.claude/skills/tutorial-4/scripts/combat.py character-attack CHARACTER_NAME MONSTER_NAME MONSTER_AC MONSTER_HP
 ```
 
 The command outputs JSON with:
-- Attack roll (natural d20)
-- Attack bonus and total
+- Attack roll (natural d20, bonus, total)
 - Whether it hit
-- Whether it was a critical hit
+- Whether it was a critical hit (natural 20)
 - Damage dealt (if hit)
 - Monster's HP before and after
 
-Parse and narrate the results:
-```
-You swing your longsword at the Goblin!
-  Attack roll: 15 + 4 = 19 vs AC 15
-  Hit! Damage: 6 slashing
-
-The Goblin now has 1/7 HP remaining.
-```
-
-On critical hit (natural 20), emphasize it in the narrative:
-```
-CRITICAL HIT! You roll damage twice!
-  Damage: 12 slashing
-```
+Parse and narrate the results with dramatic descriptions.
 
 **To cast a spell:**
 
 First, check if character has spell slots available (for leveled spells). Cantrips don't require slots.
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/combat.py character-cast CHARACTER_NAME "SPELL_NAME" MONSTER_NAME MONSTER_AC MONSTER_HP 'MONSTER_STATS_JSON'
+python3 ~/.claude/skills/tutorial-4/scripts/combat.py character-cast CHARACTER_NAME "SPELL_NAME" MONSTER_NAME MONSTER_AC MONSTER_HP 'MONSTER_STATS_JSON'
 ```
 
 MONSTER_STATS_JSON must include the monster's abilities for saving throws. Get this from the start combat JSON.
 
-**Example - Spell Attack (Fire Bolt):**
-```
-You raise your hand and a mote of fire streaks toward the Goblin!
-  Attack roll: 14 + 5 = 19 vs AC 15
-  Hit! Damage: 7 fire
-
-The Goblin is engulfed in flames! HP: 2/9
-```
-
-**Example - Saving Throw (Burning Hands):**
-```
-You thrust your hands forward, fingers spread, unleashing a sheet of flames!
-  Goblin must make DEX save vs DC 13
-  Roll: 4 + 2 = 6 - FAILED!
-  Damage: 10 fire
-
-The Goblin is incinerated! HP: 0/9
-Spell slot consumed: 1/2 remaining
-```
-
-**Example - Auto-Hit (Magic Missile):**
-```
-Three glowing darts of magical force leap from your fingertips!
-  3 missiles hit automatically for 11 force damage total
-
-The Goblin staggers under the arcane assault! HP: -2/9
-Spell slot consumed: 1/2 remaining
-```
+The command outputs JSON with:
+- Spell resolution (attack roll, saving throw, or auto-hit)
+- Damage dealt
+- Monster's HP before and after
+- Spell slots remaining (if leveled spell)
 
 **After casting a leveled spell**, the character's spell slots are automatically updated in the database.
+
+For detailed spell casting narrative examples, see `references/narrative-guide.md`
 
 #### Monster's Turn
 
 The monster always attacks (simple AI). Execute the monster's attack:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/combat.py monster-attack MONSTER_NAME MONSTER_ATTACK_BONUS MONSTER_DAMAGE CHARACTER_NAME CHARACTER_AC
+python3 ~/.claude/skills/tutorial-4/scripts/combat.py monster-attack MONSTER_NAME MONSTER_ATTACK_BONUS MONSTER_DAMAGE CHARACTER_NAME CHARACTER_AC
 ```
 
 The command outputs JSON with:
@@ -230,21 +188,7 @@ The command outputs JSON with:
 
 The character's HP is automatically updated in the database.
 
-Parse and narrate:
-```
-The Goblin slashes at you with its scimitar!
-  Attack roll: 12 + 4 = 16 vs AC 18
-  Miss!
-```
-
-Or if it hits:
-```
-The Goblin slashes at you with its scimitar!
-  Attack roll: 16 + 4 = 20 vs AC 18
-  Hit! Damage: 5 slashing
-
-You now have 6/11 HP remaining.
-```
+Parse and narrate the monster's attack dramatically.
 
 #### Check End Conditions
 
@@ -262,109 +206,101 @@ If no end condition met, continue to next turn in initiative order.
 When combat ends, call the end combat command:
 
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/combat.py end CHARACTER_NAME OUTCOME
+python3 ~/.claude/skills/tutorial-4/scripts/combat.py end CHARACTER_NAME OUTCOME
 ```
 
 OUTCOME must be one of: `victory`, `defeat`, `fled`
 
-**On victory or fled**: Character is automatically healed to full HP.
+**On victory or fled**: Character is automatically healed to full HP and spell slots refreshed.
 
 **On defeat**: Character HP remains at 0 (or current value). No death saves in this tutorial - just narrative defeat.
 
-Narrate the outcome:
-```
-Victory! The Goblin falls to the ground, defeated.
-You have been fully healed and are ready for your next challenge.
+Narrate the outcome with appropriate drama and closure.
 
-Final HP: 11/11
-```
+## Core Commands Reference
 
-## Equipment Management Commands
+### Equipment Management
 
-### Show Equipment
+**Show equipment:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/equipment.py show CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/equipment.py show CHARACTER_NAME
 ```
 
-### Calculate AC
+**Calculate AC:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/equipment.py ac CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/equipment.py ac CHARACTER_NAME
 ```
 
-Outputs just the AC number.
-
-### Get Weapon Stats
+**Get weapon stats:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/equipment.py weapon CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/equipment.py weapon CHARACTER_NAME
 ```
 
-Outputs JSON with weapon name, damage dice, attack bonus, and ability modifier.
+Returns JSON with weapon name, damage dice, attack bonus, and ability modifier.
 
-## Spell Management Commands
+### Spell Management
 
-### List All Spells
+**List all spells:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py list
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py list
 ```
 
-### List Spells by Level
+**List spells by level:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py list --level 1
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py list --level 1
 ```
 
-### List Spells by Class
+**List spells by class:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py list --class wizard
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py list --class wizard
 ```
 
-### Show Spell Details
+**Show spell details:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py show "Fire Bolt"
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py show "Fire Bolt"
 ```
 
-### Get Spell Data as JSON
+**Get spell data as JSON:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/spells.py get "Fire Bolt"
+python3 ~/.claude/skills/tutorial-4/scripts/spells.py get "Fire Bolt"
 ```
 
-Outputs full spell data as JSON for use by combat system.
+### Character Management
 
-## Character Management Commands
-
-### Take Long Rest
+**Take long rest:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/character.py long-rest CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/character.py long-rest CHARACTER_NAME
 ```
 
 Restores character to full HP and refreshes all spell slots.
 
-### Show Character
+**Show character:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/character.py show CHARACTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/character.py show CHARACTER_NAME
 ```
 
 Displays character stats including spell slots (if caster).
 
-## Bestiary Management Commands
+### Bestiary Management
 
-### List All Monsters
+**List all monsters:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/bestiary.py list
+python3 ~/.claude/skills/tutorial-4/scripts/bestiary.py list
 ```
 
-### List Monsters by Max CR
+**List monsters by max CR:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/bestiary.py list --max-cr 0.5
+python3 ~/.claude/skills/tutorial-4/scripts/bestiary.py list --max-cr 0.5
 ```
 
-### Show Monster Details
+**Show monster details:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/bestiary.py show MONSTER_NAME
+python3 ~/.claude/skills/tutorial-4/scripts/bestiary.py show MONSTER_NAME
 ```
 
-### Add New Monster
+**Add new monster:**
 ```bash
-python3 ~/.claude/skills/dnd-magic-system/scripts/bestiary.py add NAME CR 'JSON_STAT_BLOCK'
+python3 ~/.claude/skills/tutorial-4/scripts/bestiary.py add NAME CR 'JSON_STAT_BLOCK'
 ```
 
 JSON stat block format:
@@ -386,37 +322,21 @@ JSON stat block format:
 }
 ```
 
-## Combat Rules Reference (5e)
+## Narrative Style - Radio Drama
 
-### Initiative
-- Roll d20 + DEX modifier
-- Higher total goes first
-- On tie, higher DEX goes first (or re-roll)
+Present combat as a **radio drama** - create vivid scenes with words so the listener can see, hear, and feel the action.
 
-### Attack Rolls
-- Roll d20 + proficiency bonus + ability modifier
-- Compare to target's AC
-- Meet or exceed AC = hit
-- Natural 20 = automatic critical hit (roll damage dice twice)
-- Natural 1 = automatic miss
+### Key Principles
 
-### Damage Rolls
-- Roll weapon damage dice + ability modifier
-- On critical hit, roll damage dice twice, then add modifier once
-- Subtract damage from target's current HP
+1. **Set atmosphere** - Describe the training arena, torchlight, tension
+2. **Give monsters personality** - Based on stats and type (cunning Goblin, relentless Skeleton, shambling Zombie)
+3. **Describe attacks dramatically** - Not just "hit" or "miss", but WHY and HOW
+4. **Vary language** - Use rich vocabulary to avoid repetition (swing, slash, thrust, cleave, dodge, weave, parry)
+5. **Match narrative to HP** - Fresh and confident at full HP, desperate and wounded at low HP
+6. **Always show dice rolls** - Transparency builds trust (format: `🎲 Roll: 15 + 4 = 19 vs AC 15`)
+7. **Player agency** - Make the character feel heroic and skilled
 
-### Proficiency Bonus by Level
-- Levels 1-4: +2
-- Levels 5-8: +3
-- Levels 9-12: +4
-- Levels 13-16: +5
-- Levels 17-20: +6
-
-### AC Calculation
-- **Unarmored**: 10 + DEX modifier
-- **Light armor** (e.g., leather): Base AC + full DEX modifier
-- **Heavy armor** (e.g., chain mail): Base AC only (no DEX)
-- **Shield**: +2 AC bonus (stacks with armor)
+For complete narrative guidance with extensive examples, see `references/narrative-guide.md`
 
 ## Important Notes
 
@@ -434,137 +354,16 @@ Handle these common errors gracefully:
 - **Character not found**: Suggest using `character.py list` to see available characters
 - **No equipment**: Automatically equip starting gear for character's class
 - **Bestiary empty**: Run `bestiary.py seed` to add initial monsters
+- **Spells database empty**: Run `spells.py seed` to add initial spells
 - **No monsters at CR**: Suggest lowering max_cr or adding monsters with `bestiary.py add`
+- **No spell slots**: Suggest taking a long rest or using cantrips instead
 
-## Radio Drama Narrative Style
+## Reference Documentation
 
-Present combat as a **radio drama** - paint vivid pictures with words so the listener can see, hear, and feel the action. Act as a Dungeon Master bringing the scene to life.
+For detailed information on specific topics, see:
 
-### Combat Opening (Step 3 - Start Combat)
+- **`references/narrative-guide.md`** - Complete radio drama narrative guide with extensive examples for combat openings, attacks, spellcasting, and endings
+- **`references/spell-mechanics.md`** - Detailed spellcasting system documentation including spell types, resolution mechanics, spell slots, and class-specific spellcasting
+- **`references/dnd-5e-rules.md`** - D&D 5th Edition combat rules reference including initiative, attack rolls, damage, AC calculation, proficiency bonuses, and ability scores
 
-Create atmosphere using the combat data:
-
-**Set the Scene:**
-- Describe the training arena environment (torchlight, weapon racks, sand underfoot)
-- Build anticipation as the character enters
-- Reveal the monster dramatically based on its type and CR
-
-**Monster Introduction:**
-- Use the monster's stats to inform description (high DEX = quick/agile, high STR = hulking/powerful)
-- Describe appearance, movement, demeanor
-- Create personality (Goblin = cunning/nasty, Skeleton = relentless/hollow, Zombie = shambling/groaning, Orc = fierce/aggressive)
-
-**Initiative Drama:**
-- Describe the tense moment before combat begins
-- Use initiative rolls to narrate who strikes first and WHY (high roll = lightning reflexes, low roll = caught off guard)
-- Build tension: "Who will strike first?"
-
-**Example Opening:**
-```
-⚔️  TRAINING ARENA ⚔️
-
-The heavy wooden doors creak open, and Bob steps into the torch-lit arena.
-Sand crunches beneath his boots. The air smells of sweat and steel.
-
-From the shadows across the arena, a hunched figure emerges—a Goblin!
-Its yellow eyes gleam with malicious intelligence as it draws a wicked
-curved scimitar. The creature cackles, crouching low,ready to pounce.
-
-The tension is palpable. Both warriors eye each other, muscles coiled...
-
-Initiative:
-- Bob rolled 15 + 1 (DEX) = 16
-- Goblin rolled 20 + 2 (DEX) = 22
-
-The Goblin EXPLODES into motion with startling speed! Bob barely has time
-to raise his shield before the creature is upon him!
-
-Combat State:
-- Bob: 11/11 HP, AC 18 - Armored and ready
-- Goblin: 11/11 HP, AC 15 - Fast and dangerous
-```
-
-### During Combat (Step 4 - Combat Loop)
-
-**Attack Declarations:**
-Describe the action BEFORE showing the dice roll:
-- Character positioning and movement
-- Weapon grip, stance, facial expression
-- Intent (desperate, calculated, furious)
-- Environmental details (dust kicked up, torchlight glinting on steel)
-
-**Attack Results - HITS:**
-- Describe the impact viscerally (blade biting flesh, crunch of bone, spray of blood)
-- Monster/character reactions (howl of pain, grimace, stagger)
-- Use damage amount to inform severity (1-3 dmg = glancing, 4-7 = solid hit, 8+ = devastating)
-- Show HP changes dramatically ("The Goblin's knees buckle!" for low HP)
-
-**Attack Results - MISSES:**
-- Never say just "miss" - describe WHY
-  - Armor deflection: "The blade skitters off chain mail"
-  - Dodge: "The Goblin twists aside at the last instant"
-  - Parry: "Metal rings against metal as weapons clash"
-  - Near-miss: "The sword whistles past, missing by inches"
-- Build tension with close calls
-
-**Critical Hits:**
-- MAXIMUM DRAMA
-- Slow down time, describe the perfect opening
-- Epic impact description
-- Use dramatic formatting (⚡💥🔥)
-
-**HP Status Narration:**
-- **75-100% HP**: Fresh, confident, strong
-- **50-74% HP**: Bloodied, breathing hard, determined
-- **25-49% HP**: Wounded, desperate, fighting for survival
-- **1-24% HP**: Barely standing, eyes wild, on death's door
-- **0 HP**: Describe the fall, the final moment
-
-**Vary Your Language:**
-Avoid repetition. Use synonyms and varied sentence structure:
-- Attack verbs: swing, slash, thrust, strike, lunge, cleave, drive, plunge
-- Movement: dodge, weave, duck, sidestep, roll, leap, pivot
-- Sounds: clang, ring, thud, crack, whistle, crunch, scrape
-- Sensory: flash of steel, spray of blood, cloud of dust, bitter tang of fear
-
-### Victory/Defeat (Step 5 - End Combat)
-
-**Victory:**
-- Describe the killing blow in detail
-- Monster's final moment (collapse, dissolve, shatter based on type)
-- Character's reaction (relief, triumph, exhaustion)
-- Transition to healing with a moment of peace
-
-**Defeat:**
-- Describe the character overwhelmed
-- Respectful narration of loss
-- Focus on the lesson learned
-
-**Example Victory:**
-```
-Bob sees his opening—the Goblin overextends on a wild slash. He pivots,
-bringing his longsword down in a brutal overhead chop!
-
-🎲 Attack roll: 19 + 5 = 24 vs AC 15
-💥 DEVASTATING HIT!
-
-The blade cleaves through the Goblin's collarbone with a sickening CRUNCH.
-The creature's eyes go wide, its scimitar clattering to the sand. It
-crumples, twitching once, then still.
-
-Silence falls over the arena. Bob lowers his sword, chest heaving. Victory.
-
-🏆 The battle is won! Golden light washes over Bob as his wounds close.
-He stands ready for whatever comes next.
-
-Final Status: Bob 11/11 HP - Victorious and renewed!
-```
-
-### Important Guidelines
-
-1. **Always show dice rolls** - Transparency builds trust
-2. **Status updates after every action** - Clear HP tracking
-3. **Pacing** - Short sentences for action, longer for atmosphere
-4. **Emotion** - Characters should feel fear, determination, relief
-5. **Consistency** - Match narrative tone to monster type (Goblin = scrappy, Skeleton = eerie, Zombie = relentless, Orc = brutal)
-6. **Player agency** - Make the player character feel heroic, skilled, and in control of their choices
+Load these references as needed when conducting combat encounters.
