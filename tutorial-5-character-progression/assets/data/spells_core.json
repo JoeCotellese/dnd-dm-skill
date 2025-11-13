@@ -1,0 +1,171 @@
+{
+  "spells": [
+    {
+      "name": "Fire Bolt",
+      "level": 0,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 action",
+      "range": "120 feet",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "You hurl a mote of fire at a creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 fire damage.",
+      "mechanics": {
+        "type": "attack",
+        "damage_dice": "1d10",
+        "damage_type": "fire"
+      }
+    },
+    {
+      "name": "Ray of Frost",
+      "level": 0,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "A frigid beam of blue-white light streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 1d8 cold damage, and its speed is reduced by 10 feet until the start of your next turn.",
+      "mechanics": {
+        "type": "attack",
+        "damage_dice": "1d8",
+        "damage_type": "cold"
+      }
+    },
+    {
+      "name": "Shocking Grasp",
+      "level": 0,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 action",
+      "range": "Touch",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "Lightning springs from your hand to deliver a shock to a creature you try to touch. Make a melee spell attack against the target. On a hit, the target takes 1d8 lightning damage.",
+      "mechanics": {
+        "type": "attack",
+        "damage_dice": "1d8",
+        "damage_type": "lightning"
+      }
+    },
+    {
+      "name": "Sacred Flame",
+      "level": 0,
+      "school": "evocation",
+      "classes": ["cleric"],
+      "casting_time": "1 action",
+      "range": "60 feet",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "Flame-like radiance descends on a creature that you can see within range. The target must succeed on a Dexterity saving throw or take 1d8 radiant damage.",
+      "mechanics": {
+        "type": "save",
+        "save_type": "dexterity",
+        "damage_dice": "1d8",
+        "damage_type": "radiant",
+        "save_effect": "half"
+      }
+    },
+    {
+      "name": "Eldritch Blast",
+      "level": 0,
+      "school": "evocation",
+      "classes": ["warlock"],
+      "casting_time": "1 action",
+      "range": "120 feet",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage.",
+      "mechanics": {
+        "type": "attack",
+        "damage_dice": "1d10",
+        "damage_type": "force"
+      }
+    },
+    {
+      "name": "Magic Missile",
+      "level": 1,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 action",
+      "range": "120 feet",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "You create three glowing darts of magical force. Each dart hits a creature of your choice that you can see within range. A dart deals 1d4 + 1 force damage to its target. The darts all strike simultaneously.",
+      "mechanics": {
+        "type": "auto",
+        "damage_dice": "1d4+1",
+        "damage_type": "force",
+        "num_missiles": 3
+      }
+    },
+    {
+      "name": "Burning Hands",
+      "level": 1,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 action",
+      "range": "Self (15-foot cone)",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips. Each creature in a 15-foot cone must make a Dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one.",
+      "mechanics": {
+        "type": "save",
+        "save_type": "dexterity",
+        "damage_dice": "3d6",
+        "damage_type": "fire",
+        "save_effect": "half"
+      }
+    },
+    {
+      "name": "Thunderwave",
+      "level": 1,
+      "school": "evocation",
+      "classes": ["wizard", "sorcerer", "cleric"],
+      "casting_time": "1 action",
+      "range": "Self (15-foot cube)",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": "A wave of thunderous force sweeps out from you. Each creature in a 15-foot cube originating from you must make a Constitution saving throw. On a failed save, a creature takes 2d8 thunder damage. On a successful save, the creature takes half as much damage.",
+      "mechanics": {
+        "type": "save",
+        "save_type": "constitution",
+        "damage_dice": "2d8",
+        "damage_type": "thunder",
+        "save_effect": "half"
+      }
+    },
+    {
+      "name": "Healing Word",
+      "level": 1,
+      "school": "evocation",
+      "classes": ["cleric", "druid"],
+      "casting_time": "1 bonus action",
+      "range": "60 feet",
+      "components": ["V"],
+      "duration": "Instantaneous",
+      "description": "A creature of your choice that you can see within range regains hit points equal to 1d4 + your spellcasting ability modifier.",
+      "mechanics": {
+        "type": "healing",
+        "healing_dice": "1d4",
+        "adds_modifier": true
+      }
+    },
+    {
+      "name": "Shield",
+      "level": 1,
+      "school": "abjuration",
+      "classes": ["wizard", "sorcerer"],
+      "casting_time": "1 reaction",
+      "range": "Self",
+      "components": ["V", "S"],
+      "duration": "1 round",
+      "description": "An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack.",
+      "mechanics": {
+        "type": "buff",
+        "ac_bonus": 5,
+        "duration": "1 round"
+      }
+    }
+  ]
+}
