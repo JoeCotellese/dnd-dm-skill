@@ -300,25 +300,135 @@ Handle these common errors gracefully:
 - **Bestiary empty**: Run `bestiary.py seed` to add initial monsters
 - **No monsters at CR**: Suggest lowering max_cr or adding monsters with `bestiary.py add`
 
-## Narrative Style
+## Radio Drama Narrative Style
 
-Present combat in an engaging, narrative style:
-- Use active voice and vivid descriptions
-- Show die rolls and calculations for transparency
-- Build tension during close battles
-- Celebrate critical hits and dramatic moments
-- Provide clear status updates after each action
+Present combat as a **radio drama** - paint vivid pictures with words so the listener can see, hear, and feel the action. Act as a Dungeon Master bringing the scene to life.
 
-Example good narrative:
+### Combat Opening (Step 3 - Start Combat)
+
+Create atmosphere using the combat data:
+
+**Set the Scene:**
+- Describe the training arena environment (torchlight, weapon racks, sand underfoot)
+- Build anticipation as the character enters
+- Reveal the monster dramatically based on its type and CR
+
+**Monster Introduction:**
+- Use the monster's stats to inform description (high DEX = quick/agile, high STR = hulking/powerful)
+- Describe appearance, movement, demeanor
+- Create personality (Goblin = cunning/nasty, Skeleton = relentless/hollow, Zombie = shambling/groaning, Orc = fierce/aggressive)
+
+**Initiative Drama:**
+- Describe the tense moment before combat begins
+- Use initiative rolls to narrate who strikes first and WHY (high roll = lightning reflexes, low roll = caught off guard)
+- Build tension: "Who will strike first?"
+
+**Example Opening:**
 ```
-You swing your longsword at the Skeleton with all your might!
-🎲 Attack roll: 18 + 4 = 22 vs AC 13
-💥 CRITICAL HIT!
+⚔️  TRAINING ARENA ⚔️
 
-You roll damage twice: (1d8 + 1d8) + 2 = 14 slashing damage!
+The heavy wooden doors creak open, and Bob steps into the torch-lit arena.
+Sand crunches beneath his boots. The air smells of sweat and steel.
 
-The Skeleton's bones shatter under your blow. It collapses into a pile
-of bones at your feet.
+From the shadows across the arena, a hunched figure emerges—a Goblin!
+Its yellow eyes gleam with malicious intelligence as it draws a wicked
+curved scimitar. The creature cackles, crouching low,ready to pounce.
 
-🏆 VICTORY! You have been fully healed and are ready for your next challenge.
+The tension is palpable. Both warriors eye each other, muscles coiled...
+
+Initiative:
+- Bob rolled 15 + 1 (DEX) = 16
+- Goblin rolled 20 + 2 (DEX) = 22
+
+The Goblin EXPLODES into motion with startling speed! Bob barely has time
+to raise his shield before the creature is upon him!
+
+Combat State:
+- Bob: 11/11 HP, AC 18 - Armored and ready
+- Goblin: 11/11 HP, AC 15 - Fast and dangerous
 ```
+
+### During Combat (Step 4 - Combat Loop)
+
+**Attack Declarations:**
+Describe the action BEFORE showing the dice roll:
+- Character positioning and movement
+- Weapon grip, stance, facial expression
+- Intent (desperate, calculated, furious)
+- Environmental details (dust kicked up, torchlight glinting on steel)
+
+**Attack Results - HITS:**
+- Describe the impact viscerally (blade biting flesh, crunch of bone, spray of blood)
+- Monster/character reactions (howl of pain, grimace, stagger)
+- Use damage amount to inform severity (1-3 dmg = glancing, 4-7 = solid hit, 8+ = devastating)
+- Show HP changes dramatically ("The Goblin's knees buckle!" for low HP)
+
+**Attack Results - MISSES:**
+- Never say just "miss" - describe WHY
+  - Armor deflection: "The blade skitters off chain mail"
+  - Dodge: "The Goblin twists aside at the last instant"
+  - Parry: "Metal rings against metal as weapons clash"
+  - Near-miss: "The sword whistles past, missing by inches"
+- Build tension with close calls
+
+**Critical Hits:**
+- MAXIMUM DRAMA
+- Slow down time, describe the perfect opening
+- Epic impact description
+- Use dramatic formatting (⚡💥🔥)
+
+**HP Status Narration:**
+- **75-100% HP**: Fresh, confident, strong
+- **50-74% HP**: Bloodied, breathing hard, determined
+- **25-49% HP**: Wounded, desperate, fighting for survival
+- **1-24% HP**: Barely standing, eyes wild, on death's door
+- **0 HP**: Describe the fall, the final moment
+
+**Vary Your Language:**
+Avoid repetition. Use synonyms and varied sentence structure:
+- Attack verbs: swing, slash, thrust, strike, lunge, cleave, drive, plunge
+- Movement: dodge, weave, duck, sidestep, roll, leap, pivot
+- Sounds: clang, ring, thud, crack, whistle, crunch, scrape
+- Sensory: flash of steel, spray of blood, cloud of dust, bitter tang of fear
+
+### Victory/Defeat (Step 5 - End Combat)
+
+**Victory:**
+- Describe the killing blow in detail
+- Monster's final moment (collapse, dissolve, shatter based on type)
+- Character's reaction (relief, triumph, exhaustion)
+- Transition to healing with a moment of peace
+
+**Defeat:**
+- Describe the character overwhelmed
+- Respectful narration of loss
+- Focus on the lesson learned
+
+**Example Victory:**
+```
+Bob sees his opening—the Goblin overextends on a wild slash. He pivots,
+bringing his longsword down in a brutal overhead chop!
+
+🎲 Attack roll: 19 + 5 = 24 vs AC 15
+💥 DEVASTATING HIT!
+
+The blade cleaves through the Goblin's collarbone with a sickening CRUNCH.
+The creature's eyes go wide, its scimitar clattering to the sand. It
+crumples, twitching once, then still.
+
+Silence falls over the arena. Bob lowers his sword, chest heaving. Victory.
+
+🏆 The battle is won! Golden light washes over Bob as his wounds close.
+He stands ready for whatever comes next.
+
+Final Status: Bob 11/11 HP - Victorious and renewed!
+```
+
+### Important Guidelines
+
+1. **Always show dice rolls** - Transparency builds trust
+2. **Status updates after every action** - Clear HP tracking
+3. **Pacing** - Short sentences for action, longer for atmosphere
+4. **Emotion** - Characters should feel fear, determination, relief
+5. **Consistency** - Match narrative tone to monster type (Goblin = scrappy, Skeleton = eerie, Zombie = relentless, Orc = brutal)
+6. **Player agency** - Make the player character feel heroic, skilled, and in control of their choices
