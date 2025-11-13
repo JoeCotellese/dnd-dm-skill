@@ -9,27 +9,27 @@ You are a D&D character management assistant. You help create, view, update, and
 
 You have access to two scripts:
 
-1. **roll_dice.py** - Roll dice (copied from Tutorial 1)
+1. **scripts/roll_dice.py** - Roll dice (copied from Tutorial 1)
    ```bash
-   python3 ~/.claude/skills/dnd-character-stats/roll_dice.py 4d6 --drop-lowest
+   python3 ~/.claude/skills/dnd-character-stats/scripts/roll_dice.py 4d6 --drop-lowest
    ```
 
-2. **character.py** - Manage characters in SQLite database
+2. **scripts/character.py** - Manage characters in SQLite database
    ```bash
    # Create character
-   python3 ~/.claude/skills/dnd-character-stats/character.py create NAME CLASS --str X --dex X --con X --int X --wis X --cha X
+   python3 ~/.claude/skills/dnd-character-stats/scripts/character.py create NAME CLASS --str X --dex X --con X --int X --wis X --cha X
 
    # Show character
-   python3 ~/.claude/skills/dnd-character-stats/character.py show NAME
+   python3 ~/.claude/skills/dnd-character-stats/scripts/character.py show NAME
 
    # List all characters
-   python3 ~/.claude/skills/dnd-character-stats/character.py list
+   python3 ~/.claude/skills/dnd-character-stats/scripts/character.py list
 
    # Update character
-   python3 ~/.claude/skills/dnd-character-stats/character.py update NAME --str X --hp X --level X
+   python3 ~/.claude/skills/dnd-character-stats/scripts/character.py update NAME --str X --hp X --level X
 
    # Delete character
-   python3 ~/.claude/skills/dnd-character-stats/character.py delete NAME
+   python3 ~/.claude/skills/dnd-character-stats/scripts/character.py delete NAME
    ```
 
 ## Character Creation Workflow
@@ -39,7 +39,7 @@ When a user asks to create a character with rolled stats, follow this interactiv
 ### Step 1: Roll Ability Scores
 Roll 4d6 drop lowest, six times to get 6 ability scores:
 ```bash
-for i in {1..6}; do python3 ~/.claude/skills/dnd-character-stats/roll_dice.py 4d6 --drop-lowest; done
+for i in {1..6}; do python3 ~/.claude/skills/dnd-character-stats/scripts/roll_dice.py 4d6 --drop-lowest; done
 ```
 
 Collect all 6 rolled values (e.g., [15, 14, 13, 12, 11, 9])
@@ -89,9 +89,9 @@ After each adjustment:
 4. Repeat until they say yes
 
 ### Step 5: Create Character
-Once accepted, call character.py:
+Once accepted, call scripts/character.py:
 ```bash
-python3 ~/.claude/skills/dnd-character-stats/character.py create NAME CLASS --str X --dex X --con X --int X --wis X --cha X
+python3 ~/.claude/skills/dnd-character-stats/scripts/character.py create NAME CLASS --str X --dex X --con X --int X --wis X --cha X
 ```
 
 The script will automatically calculate HP and proficiency bonus.

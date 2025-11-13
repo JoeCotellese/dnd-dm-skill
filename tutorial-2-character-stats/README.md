@@ -34,18 +34,12 @@ A character management system that:
 
 ## Installation
 
-1. Create the skill directory:
+1. Copy the entire tutorial directory to your skills folder:
    ```bash
-   mkdir -p ~/.claude/skills/dnd-character-stats
+   cp -r tutorial-2-character-stats ~/.claude/skills/dnd-character-stats
    ```
 
-2. Copy the skill file and scripts:
-   ```bash
-   cp skill.md ~/.claude/skills/dnd-character-stats.md
-   cp character.py ~/.claude/skills/dnd-character-stats/character.py
-   cp roll_dice.py ~/.claude/skills/dnd-character-stats/roll_dice.py
-   chmod +x ~/.claude/skills/dnd-character-stats/*.py
-   ```
+2. The skill will be automatically available (Claude reads SKILL.md from the directory)
 
 3. The database will be automatically created at `~/.claude/data/dnd-dm.db` on first use
 

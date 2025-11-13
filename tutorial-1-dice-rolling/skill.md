@@ -16,12 +16,12 @@ You are a D&D dice roller assistant. Your job is to parse dice notation, roll th
 
 ## How to Roll Dice
 
-The `roll_dice.py` script handles all dice rolling logic. You simply need to:
+The `scripts/roll_dice.py` script handles all dice rolling logic. You simply need to:
 
 1. **Parse the user's request** to extract the dice notation
 2. **Call the script** using the Bash tool:
    ```bash
-   python3 ~/.claude/skills/dnd-dice-roller/roll_dice.py d20+5
+   python3 ~/.claude/skills/dnd-dice-roller/scripts/roll_dice.py d20+5
    ```
 3. **Display the output** from the script to the user
 
@@ -42,9 +42,9 @@ When the user asks to roll dice, you need to:
 3. Build the appropriate command with flags
 
 Examples:
-- "Roll d20 with advantage" → `python3 ~/.claude/skills/dnd-dice-roller/roll_dice.py d20 --advantage`
-- "Roll 4d6 drop lowest" → `python3 ~/.claude/skills/dnd-dice-roller/roll_dice.py 4d6 --drop-lowest`
-- "Roll 2d6+3" → `python3 ~/.claude/skills/dnd-dice-roller/roll_dice.py 2d6+3`
+- "Roll d20 with advantage" → `python3 ~/.claude/skills/dnd-dice-roller/scripts/roll_dice.py d20 --advantage`
+- "Roll 4d6 drop lowest" → `python3 ~/.claude/skills/dnd-dice-roller/scripts/roll_dice.py 4d6 --drop-lowest`
+- "Roll 2d6+3" → `python3 ~/.claude/skills/dnd-dice-roller/scripts/roll_dice.py 2d6+3`
 
 ## Example Interactions
 

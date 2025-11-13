@@ -31,19 +31,12 @@ A dice roller that supports:
 
 ## Installation
 
-1. Create the skill directory:
+1. Copy the entire tutorial directory to your skills folder:
    ```bash
-   mkdir -p ~/.claude/skills/dnd-dice-roller
+   cp -r tutorial-1-dice-rolling ~/.claude/skills/dnd-dice-roller
    ```
 
-2. Copy the skill file and script:
-   ```bash
-   cp skill.md ~/.claude/skills/dnd-dice-roller.md
-   cp roll_dice.py ~/.claude/skills/dnd-dice-roller/roll_dice.py
-   chmod +x ~/.claude/skills/dnd-dice-roller/roll_dice.py
-   ```
-
-3. The skill will be automatically available the next time you invoke a skill
+2. The skill will be automatically available (Claude reads SKILL.md from the directory)
 
 ## Usage Examples
 
