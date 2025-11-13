@@ -29,25 +29,25 @@ This tutorial series teaches skill-building for Claude Code through progressivel
 **Skill Concepts**: Multi-step workflows, turn-based state, decision trees
 **D&D Feature**: Basic combat system with attack rolls, damage, and HP tracking
 
-### Tutorial 4: NPC Generator
-**Skill Concepts**: LLM generation, structured creativity, template-based output
-**D&D Feature**: Generate NPCs with personalities, backgrounds, and quirks
+### Tutorial 4: Magic System
+**Skill Concepts**: Resource management, conditional logic, different attack types, reference data
+**D&D Feature**: Spell casting with spell slots, spell attacks, saving throws, and cantrips
 
-### Tutorial 5: Encounter Builder
-**Skill Concepts**: Complex calculations, list management, initiative tracking
-**D&D Feature**: Multi-combatant encounters with CR balancing
+### Tutorial 5: Character Progression
+**Skill Concepts**: Progressive complexity, threshold triggers, calculated growth, career tracking
+**D&D Feature**: XP tracking, leveling system, ability improvements, and arena progression
 
-### Tutorial 6: Spell System
-**Skill Concepts**: Reference data management, resource tracking, validation rules
-**D&D Feature**: Spellcasting with spell slots, descriptions, and saving throws
+### Tutorial 6: Multi-Combatant Encounters
+**Skill Concepts**: Collection management, priority queues, complex state synchronization, targeting logic
+**D&D Feature**: Party combat with multiple characters and monsters, initiative tracking, and AOE effects
 
-### Tutorial 7: Campaign Manager
-**Skill Concepts**: Long-term state, narrative tracking, search and retrieval
-**D&D Feature**: Track sessions, quests, NPCs, and campaign timeline
+### Tutorial 7: Dungeon Crawling
+**Skill Concepts**: Spatial state, exploration mechanics, procedural generation, environmental hazards
+**D&D Feature**: Room-by-room exploration, trap detection, treasure discovery, and map tracking
 
-### Tutorial 8: Full DM Assistant
-**Skill Concepts**: Feature integration, orchestration, unified UX
-**D&D Feature**: Complete DM toolkit combining all previous tutorials
+### Tutorial 8: NPC & Social Encounters
+**Skill Concepts**: Generative content, personality modeling, dialogue trees, relationship tracking
+**D&D Feature**: NPC generation, conversation systems, quest givers, and social interactions
 
 ## Getting Started
 
