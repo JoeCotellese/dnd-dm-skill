@@ -1,0 +1,64 @@
+{
+  "foes": [
+    {
+      "name": "Goblin-1",
+      "cr": 0.25,
+      "hp_max": 7,
+      "hp_current": 7,
+      "ac": 15,
+      "abilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 10,
+        "int": 10,
+        "wis": 8,
+        "cha": 8
+      },
+      "attack": {
+        "name": "Scimitar",
+        "bonus": 4,
+        "damage_dice": "1d6+2"
+      }
+    },
+    {
+      "name": "Goblin-2",
+      "cr": 0.25,
+      "hp_max": 7,
+      "hp_current": 7,
+      "ac": 15,
+      "abilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 10,
+        "int": 10,
+        "wis": 8,
+        "cha": 8
+      },
+      "attack": {
+        "name": "Scimitar",
+        "bonus": 4,
+        "damage_dice": "1d6+2"
+      }
+    },
+    {
+      "name": "Goblin-3",
+      "cr": 0.25,
+      "hp_max": 7,
+      "hp_current": 7,
+      "ac": 15,
+      "abilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 10,
+        "int": 10,
+        "wis": 8,
+        "cha": 8
+      },
+      "attack": {
+        "name": "Scimitar",
+        "bonus": 4,
+        "damage_dice": "1d6+2"
+      }
+    }
+  ]
+}

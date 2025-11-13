@@ -1,0 +1,106 @@
+{
+  "encounter_templates": {
+    "description": "Pre-built encounter templates for party combat",
+    "templates": [
+      {
+        "id": "goblin-ambush",
+        "name": "Goblin Ambush",
+        "description": "A small band of goblins springs from hiding",
+        "party_size": [3, 4],
+        "monsters": [
+          {"name": "Goblin", "count": 3, "cr": 0.25}
+        ],
+        "total_cr": 0.75,
+        "difficulty": "easy"
+      },
+      {
+        "id": "goblin-raid",
+        "name": "Goblin Raid",
+        "description": "A larger goblin raiding party",
+        "party_size": [3, 4],
+        "monsters": [
+          {"name": "Goblin", "count": 5, "cr": 0.25}
+        ],
+        "total_cr": 1.25,
+        "difficulty": "medium"
+      },
+      {
+        "id": "skeleton-patrol",
+        "name": "Skeleton Patrol",
+        "description": "Animated skeletons patrolling the ruins",
+        "party_size": [3, 4],
+        "monsters": [
+          {"name": "Skeleton", "count": 4, "cr": 0.25}
+        ],
+        "total_cr": 1.0,
+        "difficulty": "medium"
+      },
+      {
+        "id": "mixed-undead",
+        "name": "Mixed Undead",
+        "description": "A mix of skeletons and zombies",
+        "party_size": [3, 4],
+        "monsters": [
+          {"name": "Skeleton", "count": 2, "cr": 0.25},
+          {"name": "Zombie", "count": 2, "cr": 0.25}
+        ],
+        "total_cr": 1.0,
+        "difficulty": "medium"
+      },
+      {
+        "id": "orc-warband",
+        "name": "Orc Warband",
+        "description": "A dangerous orc warband",
+        "party_size": [3, 4],
+        "monsters": [
+          {"name": "Orc", "count": 3, "cr": 0.5}
+        ],
+        "total_cr": 1.5,
+        "difficulty": "hard"
+      },
+      {
+        "id": "dire-wolf-pack",
+        "name": "Dire Wolf Pack",
+        "description": "A pack of massive dire wolves",
+        "party_size": [4, 5],
+        "monsters": [
+          {"name": "Dire Wolf", "count": 2, "cr": 1}
+        ],
+        "total_cr": 2.0,
+        "difficulty": "hard"
+      },
+      {
+        "id": "ogre-smash",
+        "name": "Ogre Smash",
+        "description": "A rampaging ogre supported by goblins",
+        "party_size": [4, 5],
+        "monsters": [
+          {"name": "Ogre", "count": 1, "cr": 2},
+          {"name": "Goblin", "count": 3, "cr": 0.25}
+        ],
+        "total_cr": 2.75,
+        "difficulty": "deadly"
+      }
+    ]
+  },
+  "difficulty_thresholds": {
+    "description": "XP thresholds for encounter difficulty by party level",
+    "comment": "Based on DMG p.82 - multiply thresholds by number of characters",
+    "per_character": {
+      "1": {"easy": 25, "medium": 50, "hard": 75, "deadly": 100},
+      "2": {"easy": 50, "medium": 100, "hard": 150, "deadly": 200},
+      "3": {"easy": 75, "medium": 150, "hard": 225, "deadly": 400},
+      "4": {"easy": 125, "medium": 250, "hard": 375, "deadly": 500},
+      "5": {"easy": 250, "medium": 500, "hard": 750, "deadly": 1100}
+    }
+  },
+  "action_economy": {
+    "description": "Guide for balancing encounters with action economy",
+    "tips": [
+      "Multiple monsters vs single party member = advantage for monsters",
+      "Equal numbers = relatively balanced",
+      "Outnumbered monsters need higher CR to compensate",
+      "Boss fights: 1 high-CR monster + minions maintains tension"
+    ]
+  }
+}

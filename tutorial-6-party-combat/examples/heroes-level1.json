@@ -1,0 +1,52 @@
+{
+  "heroes": [
+    {
+      "name": "Aria",
+      "class": "wizard",
+      "level": 1,
+      "hp_max": 8,
+      "hp_current": 8,
+      "ac": 12,
+      "abilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 12,
+        "int": 16,
+        "wis": 13,
+        "cha": 10
+      }
+    },
+    {
+      "name": "Theron",
+      "class": "fighter",
+      "level": 1,
+      "hp_max": 13,
+      "hp_current": 13,
+      "ac": 16,
+      "abilities": {
+        "str": 16,
+        "dex": 12,
+        "con": 14,
+        "int": 10,
+        "wis": 13,
+        "cha": 8
+      }
+    },
+    {
+      "name": "Bob",
+      "class": "cleric",
+      "level": 1,
+      "hp_max": 10,
+      "hp_current": 10,
+      "ac": 15,
+      "abilities": {
+        "str": 14,
+        "dex": 10,
+        "con": 13,
+        "int": 10,
+        "wis": 15,
+        "cha": 12
+      }
+    }
+  ]
+}

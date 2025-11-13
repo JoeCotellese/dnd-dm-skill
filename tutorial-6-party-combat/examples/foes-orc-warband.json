@@ -1,0 +1,44 @@
+{
+  "foes": [
+    {
+      "name": "Orc-1",
+      "cr": 0.5,
+      "hp_max": 15,
+      "hp_current": 15,
+      "ac": 13,
+      "abilities": {
+        "str": 16,
+        "dex": 12,
+        "con": 16,
+        "int": 7,
+        "wis": 11,
+        "cha": 10
+      },
+      "attack": {
+        "name": "Greataxe",
+        "bonus": 5,
+        "damage_dice": "1d12+3"
+      }
+    },
+    {
+      "name": "Orc-2",
+      "cr": 0.5,
+      "hp_max": 15,
+      "hp_current": 15,
+      "ac": 13,
+      "abilities": {
+        "str": 16,
+        "dex": 12,
+        "con": 16,
+        "int": 7,
+        "wis": 11,
+        "cha": 10
+      },
+      "attack": {
+        "name": "Greataxe",
+        "bonus": 5,
+        "damage_dice": "1d12+3"
+      }
+    }
+  ]
+}
