@@ -17,15 +17,15 @@ This tutorial series teaches skill-building for Claude Code through progressivel
 
 ## Tutorial Series
 
-### Tutorial 1: Dice Rolling
+### Tutorial 1: Dice Rolling ✅
 **Skill Concepts**: Basic structure, tool usage, input parsing, output formatting
 **D&D Feature**: Dice roller supporting D&D notation (d20, 2d6+3, advantage/disadvantage)
 
-### Tutorial 2: Character Stats
+### Tutorial 2: Character Stats ✅
 **Skill Concepts**: File I/O, JSON data structures, state persistence, data validation
 **D&D Feature**: Character sheet management with ability scores and modifiers
 
-### Tutorial 3: Simple Combat
+### Tutorial 3: Simple Combat ✅
 **Skill Concepts**: Multi-step workflows, turn-based state, decision trees
 **D&D Feature**: Basic combat system with attack rolls, damage, and HP tracking
 
